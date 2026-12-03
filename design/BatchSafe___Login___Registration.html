@@ -1,0 +1,275 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BatchSafe — Sign In &amp; Workspace Registration</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="e68762124b5a5b83===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#903F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B45309',
+        'light-on-primary-container': '#FFF1EB',
+        'light-secondary': '#006C4E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#97F5CC',
+        'light-on-secondary-container': '#007353',
+        'light-tertiary': '#005998',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#0072C0',
+        'light-on-tertiary-container': '#EEF3FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F6',
+        'light-on-background': '#231914',
+        'light-surface': '#FFF8F6',
+        'light-surface-dim': '#EAD6CD',
+        'light-surface-bright': '#FFF8F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF1EB',
+        'light-surface-container': '#FEEAE1',
+        'light-surface-container-high': '#F8E4DB',
+        'light-surface-container-highest': '#F2DFD6',
+        'light-on-surface': '#231914',
+        'light-surface-variant': '#FADDCE',
+        'light-on-surface-variant': '#564338',
+        'light-outline': '#897267',
+        'light-outline-variant': '#DDC1B3',
+        'light-inverse-surface': '#3A2E28',
+        'light-inverse-on-surface': '#FFEDE5',
+        'light-inverse-primary': '#FFB68E',
+        'dark-primary': '#FFB68E',
+        'dark-on-primary': '#532200',
+        'dark-primary-container': '#B45309',
+        'dark-on-primary-container': '#FFF1EB',
+        'dark-secondary': '#7BD8B1',
+        'dark-on-secondary': '#003827',
+        'dark-secondary-container': '#017756',
+        'dark-on-secondary-container': '#9DFBD1',
+        'dark-tertiary': '#9FCAFF',
+        'dark-on-tertiary': '#003259',
+        'dark-tertiary-container': '#0072C0',
+        'dark-on-tertiary-container': '#EEF3FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1B110C',
+        'dark-on-background': '#F2DFD6',
+        'dark-surface': '#1B110C',
+        'dark-surface-dim': '#1B110C',
+        'dark-surface-bright': '#433731',
+        'dark-surface-container-lowest': '#150C08',
+        'dark-surface-container-low': '#231914',
+        'dark-surface-container': '#281D18',
+        'dark-surface-container-high': '#332822',
+        'dark-surface-container-highest': '#3E322C',
+        'dark-on-surface': '#F2DFD6',
+        'dark-surface-variant': '#564338',
+        'dark-on-surface-variant': '#DDC1B3',
+        'dark-outline': '#A48C7F',
+        'dark-outline-variant': '#564338',
+        'dark-inverse-surface': '#F2DFD6',
+        'dark-inverse-on-surface': '#3A2E28',
+        'dark-inverse-primary': '#9B4500',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <main class="min-h-screen flex flex-col items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-md flex flex-col gap-gutter-lg">
+      <!-- Brand Header -->
+      <div class="flex flex-col items-center text-center gap-gutter-sm">
+        <div class="w-12 h-12 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[28px]" aria-hidden="true">inventory_2</span>
+        </div>
+        <div>
+          <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">BatchSafe</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Product Batch Safety &amp; Expiry Intelligence</p>
+        </div>
+      </div>
+
+      <!-- Auth Card -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-6 flex flex-col gap-gutter-md">
+        <!-- Auth Mode Tabs -->
+        <div role="tablist" aria-label="Authentication mode" class="grid grid-cols-2 gap-1 p-1 rounded-sm bg-light-surface-container-low border border-light-outline-variant">
+          <button type="button" role="tab" id="tab-signin" aria-selected="true" aria-controls="panel-signin" class="auth-tab px-3 py-2 rounded-xs bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Sign in</span>
+          </button>
+          <button type="button" role="tab" id="tab-register" aria-selected="false" aria-controls="panel-register" class="auth-tab px-3 py-2 rounded-xs text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Create workspace</span>
+          </button>
+        </div>
+
+        <!-- Sign In Panel -->
+        <form id="panel-signin" role="tabpanel" aria-labelledby="tab-signin" action="../dashboard/Dashboard.html" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="signin-email" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Email or login ID</label>
+            <input id="signin-email" type="email" value="vikram.nair@freshbasket.in" required class="w-full px-3 py-2 rounded-sm border border-light-outline-variant bg-light-surface text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <label for="signin-password" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Password</label>
+              <span class="font-body text-body-sm text-light-primary" data-design-text-token="body-sm">Contact Admin to reset</span>
+            </div>
+            <input id="signin-password" type="password" value="••••••••••••" required class="w-full px-3 py-2 rounded-sm border border-light-outline-variant bg-light-surface text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </div>
+
+          <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-4 py-2.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Sign in to workspace</span>
+          </button>
+        </form>
+
+        <!-- Register Workspace Panel -->
+        <form id="panel-register" role="tabpanel" aria-labelledby="tab-register" action="../dashboard/Dashboard.html" class="hidden flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="reg-business" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Business / Pharmacy name</label>
+            <input id="reg-business" type="text" placeholder="e.g., FreshBasket Pharmacy" required class="w-full px-3 py-2 rounded-sm border border-light-outline-variant bg-light-surface text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="reg-admin" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Administrator full name</label>
+            <input id="reg-admin" type="text" placeholder="e.g., Rajesh Kulkarni" required class="w-full px-3 py-2 rounded-sm border border-light-outline-variant bg-light-surface text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="reg-email" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Work email</label>
+            <input id="reg-email" type="email" placeholder="owner@store.in" required class="w-full px-3 py-2 rounded-sm border border-light-outline-variant bg-light-surface text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="reg-tz" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Timezone</label>
+              <input id="reg-tz" type="text" value="Asia/Kolkata (IST)" readonly class="w-full px-3 py-2 rounded-sm border border-light-outline-variant bg-light-surface-container-low text-body-sm text-light-on-surface-variant">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="reg-window" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Alert window</label>
+              <input id="reg-window" type="text" value="30 days" class="w-full px-3 py-2 rounded-sm border border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface tabular-nums">
+            </div>
+          </div>
+
+          <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-4 py-2.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Create workspace &amp; continue</span>
+          </button>
+        </form>
+      </section>
+
+      <p class="font-body text-body-sm text-light-on-surface-variant text-center text-balance" data-design-text-token="body-sm">
+        Single-workspace operational prototype. BatchSafe does not replace official regulatory or manufacturer recall channels.
+      </p>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.auth-tab');
+      var signinPanel = document.getElementById('panel-signin');
+      var registerPanel = document.getElementById('panel-register');
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var isSignin = tab.id === 'tab-signin';
+          tabs.forEach(function (t) {
+            var active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            if (active) {
+              t.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface', 'border', 'border-light-outline-variant');
+              t.classList.remove('text-light-on-surface-variant');
+            } else {
+              t.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface', 'border', 'border-light-outline-variant');
+              t.classList.add('text-light-on-surface-variant');
+            }
+          });
+          if (isSignin) {
+            signinPanel.classList.remove('hidden');
+            signinPanel.classList.add('flex');
+            registerPanel.classList.add('hidden');
+            registerPanel.classList.remove('flex');
+          } else {
+            registerPanel.classList.remove('hidden');
+            registerPanel.classList.add('flex');
+            signinPanel.classList.add('hidden');
+            signinPanel.classList.remove('flex');
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

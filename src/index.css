@@ -1,0 +1,189 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-warning: #B45309;
+  --color-on-warning: #FFFFFF;
+  --color-warning-container: #FEF3C7;
+  --color-on-warning-container: #78350F;
+
+  --color-light-primary: #903F00;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #B45309;
+  --color-light-on-primary-container: #FFF1EB;
+  --color-light-secondary: #006C4E;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #97F5CC;
+  --color-light-on-secondary-container: #007353;
+  --color-light-tertiary: #005998;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #0072C0;
+  --color-light-on-tertiary-container: #EEF3FF;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+  --color-light-background: #FFF8F6;
+  --color-light-on-background: #231914;
+  --color-light-surface: #FFF8F6;
+  --color-light-surface-dim: #EAD6CD;
+  --color-light-surface-bright: #FFF8F6;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #FFF1EB;
+  --color-light-surface-container: #FEEAE1;
+  --color-light-surface-container-high: #F8E4DB;
+  --color-light-surface-container-highest: #F2DFD6;
+  --color-light-on-surface: #231914;
+  --color-light-surface-variant: #FADDCE;
+  --color-light-on-surface-variant: #564338;
+  --color-light-outline: #897267;
+  --color-light-outline-variant: #DDC1B3;
+  --color-light-inverse-surface: #3A2E28;
+  --color-light-inverse-on-surface: #FFEDE5;
+  --color-light-inverse-primary: #FFB68E;
+
+  --color-dark-primary: #FFB68E;
+  --color-dark-on-primary: #532200;
+  --color-dark-primary-container: #B45309;
+  --color-dark-on-primary-container: #FFF1EB;
+  --color-dark-secondary: #7BD8B1;
+  --color-dark-on-secondary: #003827;
+  --color-dark-secondary-container: #017756;
+  --color-dark-on-secondary-container: #9DFBD1;
+  --color-dark-tertiary: #9FCAFF;
+  --color-dark-on-tertiary: #003259;
+  --color-dark-tertiary-container: #0072C0;
+  --color-dark-on-tertiary-container: #EEF3FF;
+  --color-dark-error: #FFB4AB;
+  --color-dark-on-error: #690005;
+  --color-dark-error-container: #93000A;
+  --color-dark-on-error-container: #FFDAD6;
+  --color-dark-background: #1B110C;
+  --color-dark-on-background: #F2DFD6;
+  --color-dark-surface: #1B110C;
+  --color-dark-surface-dim: #1B110C;
+  --color-dark-surface-bright: #433731;
+  --color-dark-surface-container-lowest: #150C08;
+  --color-dark-surface-container-low: #231914;
+  --color-dark-surface-container: #281D18;
+  --color-dark-surface-container-high: #332822;
+  --color-dark-surface-container-highest: #3E322C;
+  --color-dark-on-surface: #F2DFD6;
+  --color-dark-surface-variant: #564338;
+  --color-dark-on-surface-variant: #DDC1B3;
+  --color-dark-outline: #A48C7F;
+  --color-dark-outline-variant: #564338;
+  --color-dark-inverse-surface: #F2DFD6;
+  --color-dark-inverse-on-surface: #3A2E28;
+  --color-dark-inverse-primary: #9B4500;
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 24px;
+  --spacing-page-margin: 24px;
+
+  --font-display: "Manrope", sans-serif;
+  --font-headline: "Manrope", sans-serif;
+  --font-title: "Manrope", sans-serif;
+  --font-body: "Commissioner", sans-serif;
+  --font-label: "Commissioner", sans-serif;
+  --font-mono: "Red Hat Mono", monospace;
+
+  --text-display-lg: 36px;
+  --text-display-lg--line-height: 44px;
+  --text-display-lg--letter-spacing: -0.5px;
+  --text-display-lg--font-weight: 700;
+
+  --text-headline-lg: 28px;
+  --text-headline-lg--line-height: 36px;
+  --text-headline-lg--letter-spacing: -0.25px;
+  --text-headline-lg--font-weight: 700;
+
+  --text-headline-md: 22px;
+  --text-headline-md--line-height: 28px;
+  --text-headline-md--letter-spacing: -0.15px;
+  --text-headline-md--font-weight: 600;
+
+  --text-headline-sm: 18px;
+  --text-headline-sm--line-height: 24px;
+  --text-headline-sm--letter-spacing: 0px;
+  --text-headline-sm--font-weight: 600;
+
+  --text-title-md: 16px;
+  --text-title-md--line-height: 22px;
+  --text-title-md--letter-spacing: 0px;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-lg--letter-spacing: 0px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-md--font-weight: 400;
+
+  --text-body-sm: 12px;
+  --text-body-sm--line-height: 16px;
+  --text-body-sm--letter-spacing: 0.1px;
+  --text-body-sm--font-weight: 400;
+
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0.1px;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--letter-spacing: 0.2px;
+  --text-label-md--font-weight: 600;
+
+  --text-label-sm: 11px;
+  --text-label-sm--line-height: 14px;
+  --text-label-sm--letter-spacing: 0.3px;
+  --text-label-sm--font-weight: 600;
+
+  --text-mono-md: 13px;
+  --text-mono-md--line-height: 18px;
+  --text-mono-md--letter-spacing: 0px;
+  --text-mono-md--font-weight: 500;
+
+  --text-mono-sm: 12px;
+  --text-mono-sm--line-height: 16px;
+  --text-mono-sm--letter-spacing: 0px;
+  --text-mono-sm--font-weight: 500;
+
+  --transition-duration-state-change: 120ms;
+  --transition-duration-surface-enter: 200ms;
+  --transition-duration-surface-exit: 150ms;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

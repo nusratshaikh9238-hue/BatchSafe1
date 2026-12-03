@@ -1,0 +1,8 @@
+{
+  "name": "BatchSafe",
+  "description": "Product batch safety, expiry monitoring, FEFO recommendations, recall quarantine, and traceable stock ledger.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
