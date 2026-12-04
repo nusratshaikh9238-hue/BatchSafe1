@@ -20,6 +20,11 @@ export class ApiError extends Error {
 }
 
 let inMemoryToken: string | null = null;
+const apiBaseUrl = (import.meta.env.VITE_API_URL ?? '').trim().replace(/\/+$/, '');
+
+function apiUrl(path: string): string {
+  return `${apiBaseUrl}${path}`;
+}
 
 export function setInMemoryAuthToken(token: string | null): void {
   inMemoryToken = token;
@@ -40,7 +45,7 @@ async function apiRequest<T>(path: string, init: RequestInit = {}): Promise<T> {
 
   let response: Response;
   try {
-    response = await fetch(path, { ...init, headers });
+    response = await fetch(apiUrl(path), { ...init, headers });
   } catch {
     throw new ApiError(
       'Network connection interrupted. Refresh the workspace to confirm whether the action completed before retrying.',
@@ -278,7 +283,7 @@ export async function downloadReportCsv(type: 'expiry' | 'inventory' | 'recalls'
   if (inMemoryToken) {
     headers.set('Authorization', `Bearer ${inMemoryToken}`);
   }
-  const response = await fetch(`/api/reports/export?type=${encodeURIComponent(type)}`, { headers });
+  const response = await fetch(apiUrl(`/api/reports/export?type=${encodeURIComponent(type)}`), { headers });
   if (!response.ok) {
     let message = 'Failed to export CSV report.';
     try {
