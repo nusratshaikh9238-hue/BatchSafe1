@@ -1,56 +1,17 @@
 {
   "rewrites": [
-    {
-      "source": "/login",
-      "destination": "/"
-    },
-    {
-      "source": "/dashboard",
-      "destination": "/"
-    },
-    {
-      "source": "/products",
-      "destination": "/"
-    },
-    {
-      "source": "/batches",
-      "destination": "/"
-    },
-    {
-      "source": "/suppliers",
-      "destination": "/"
-    },
-    {
-      "source": "/stock-movements",
-      "destination": "/"
-    },
-    {
-      "source": "/expiry-fefo",
-      "destination": "/"
-    },
-    {
-      "source": "/recalls",
-      "destination": "/"
-    },
-    {
-      "source": "/wastage",
-      "destination": "/"
-    },
-    {
-      "source": "/reports",
-      "destination": "/"
-    },
-    {
-      "source": "/activity-history",
-      "destination": "/"
-    },
-    {
-      "source": "/notifications",
-      "destination": "/"
-    },
-    {
-      "source": "/settings",
-      "destination": "/"
-    }
+    { "source": "/login", "destination": "/" },
+    { "source": "/dashboard", "destination": "/" },
+    { "source": "/products", "destination": "/" },
+    { "source": "/batches", "destination": "/" },
+    { "source": "/suppliers", "destination": "/" },
+    { "source": "/stock-movements", "destination": "/" },
+    { "source": "/expiry-fefo", "destination": "/" },
+    { "source": "/recalls", "destination": "/" },
+    { "source": "/wastage", "destination": "/" },
+    { "source": "/reports", "destination": "/" },
+    { "source": "/activity-history", "destination": "/" },
+    { "source": "/notifications", "destination": "/" },
+    { "source": "/settings", "destination": "/" }
   ]
 }

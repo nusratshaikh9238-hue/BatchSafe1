@@ -1,20 +1,33 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# BatchSafe
 
-# Run and deploy your AI Studio app
+BatchSafe helps grocery retailers and pharmacies track stock by batch, manage expiry and recall risk, record wastage, and follow explainable FEFO recommendations.
 
-This contains everything you need to run your app locally.
+## Stack
 
-View your app in AI Studio: https://ai.studio/apps/7184f7e2-e198-4c74-86eb-fbcedf4b4b93
+- React 19, TypeScript, Vite
+- Node.js, Express
+- Atomic JSON persistence for local use; MongoDB persistence for deployment
 
-## Run Locally
+## Run locally
 
-**Prerequisites:**  Node.js
+Requires Node.js and npm.
 
+1. Install dependencies with `npm install`.
+2. Copy `.env.example` to `.env` and set any needed values.
+3. Run `npm run dev` to start Express and the Vite development server.
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+The app uses `data/batchsafe-db.json` by default in development. Keep this file persistent and backed up if using JSON storage. The MongoDB Node.js driver is included; set `MONGODB_URI` and use `PERSISTENCE_MODE=auto` or `mongodb`. Production `auto` mode requires a successful MongoDB connection and will not silently fall back to JSON. Multi-document transactions require a replica set or sharded MongoDB deployment.
+
+## Checks
+
+- `npm run lint` — TypeScript check
+- `npm test` — unit and API integration tests
+- `npm run build` — production frontend build
+
+## Backend notes
+
+The application is created by `createApp` in `backend/app.ts` and bootstrapped by `server.ts`. Backend requirements, API notes, security, and deployment details are in [`docs/`](docs/CONTEXT.md).
+
+For production, set `NODE_ENV=production` and a unique `SESSION_SECRET` of at least 16 characters. Configure MongoDB persistence and an allowed `CORS_ORIGIN` when serving the API cross-origin. Never commit `.env`.
+
+Optional Prometheus metrics are available at `GET /api/metrics` when `METRICS_TOKEN` is configured. Use a unique token of at least 32 characters and restrict the endpoint to your monitoring network.

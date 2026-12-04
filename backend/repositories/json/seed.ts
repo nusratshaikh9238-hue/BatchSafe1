@@ -1,68 +1,6 @@
-import fs from 'fs';
-import path from 'path';
-import type {
-  AuditEvent,
-  Batch,
-  NotificationItem,
-  Product,
-  RecallRecord,
-  Role,
-  StockMovement,
-  Supplier,
-  WastageRecord,
-  Workspace,
-} from '../src/types/batchsafe.ts';
+import type { BatchSafeDatabase } from '../../models/schemas.ts';
 
-export interface StoredUser {
-  id: string;
-  name: string;
-  email: string;
-  passwordHash: string;
-  salt: string;
-  status: 'Active' | 'Suspended';
-  createdAt: string;
-}
-
-export interface StoredMembership {
-  id: string;
-  workspaceId: string;
-  userId: string;
-  role: Role;
-  isOwner: boolean;
-  status: 'Active' | 'Suspended';
-}
-
-export interface StoredNotification extends Omit<NotificationItem, 'isRead'> {
-  readByUserIds: string[];
-}
-
-export interface StoredSession {
-  tokenId: string;
-  userId: string;
-  workspaceId: string;
-  expiresAt: string;
-  revokedAt?: string;
-}
-
-export interface BatchSafeDatabase {
-  workspaces: Workspace[];
-  users: StoredUser[];
-  memberships: StoredMembership[];
-  products: Product[];
-  suppliers: Supplier[];
-  batches: Batch[];
-  stockMovements: StockMovement[];
-  recalls: RecallRecord[];
-  wastageRecords: WastageRecord[];
-  notifications: StoredNotification[];
-  auditEvents: AuditEvent[];
-  sessions: StoredSession[];
-}
-
-const DATA_DIR = path.resolve(process.cwd(), 'data');
-const DB_FILE = path.join(DATA_DIR, 'batchsafe-db.json');
-
-function createSeedDatabase(): BatchSafeDatabase {
+export function createSeedDatabase(): BatchSafeDatabase {
   const wsId = 'ws_freshbasket';
   return {
     workspaces: [
@@ -830,37 +768,4 @@ function createSeedDatabase(): BatchSafeDatabase {
     ],
     sessions: [],
   };
-}
-
-let cachedDb: BatchSafeDatabase | null = null;
-
-export function getDb(): BatchSafeDatabase {
-  if (cachedDb) return cachedDb;
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
-  }
-  if (fs.existsSync(DB_FILE)) {
-    try {
-      const raw = fs.readFileSync(DB_FILE, 'utf8');
-      cachedDb = JSON.parse(raw) as BatchSafeDatabase;
-      return cachedDb;
-    } catch {
-      cachedDb = createSeedDatabase();
-      saveDb(cachedDb);
-      return cachedDb;
-    }
-  }
-  cachedDb = createSeedDatabase();
-  saveDb(cachedDb);
-  return cachedDb;
-}
-
-export function saveDb(db: BatchSafeDatabase): void {
-  cachedDb = db;
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
-  }
-  const tmpFile = `${DB_FILE}.tmp`;
-  fs.writeFileSync(tmpFile, JSON.stringify(db, null, 2), 'utf8');
-  fs.renameSync(tmpFile, DB_FILE);
 }

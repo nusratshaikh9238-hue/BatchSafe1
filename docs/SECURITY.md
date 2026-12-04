@@ -1,0 +1,28 @@
+# SECURITY
+
+- **Authentication**:
+  - Passwords hashed via `crypto.scryptSync` (keylen 64) with 16-byte random hex salt; verified with `crypto.timingSafeEqual`.
+  - Session tokens signed with HMAC-SHA256 (`SESSION_SECRET`) and backed by revocable server-side `sessions` records (24h TTL).
+  - Invalid login returns generic `401` (`Invalid email or password.`) without revealing whether email exists.
+  - Suspended users or memberships are blocked (`403`) and existing sessions are revoked on suspension.
+- **Cookies & Transport**:
+  - Sets `HttpOnly`, `SameSite=Lax`, `Path=/`, and `Secure` (when `NODE_ENV === 'production'`) on `batchsafe_session` cookie; clears on logout.
+  - Accepts `Authorization: Bearer <token>` (in-memory SPA token) or `batchsafe_session` cookie.
+- **Authorization & Tenant Isolation**:
+  - `requireAuth` resolves `user`, `membership`, `workspace` from server-side session only.
+  - `requireRole(allowedRoles)` enforces RBAC on every route.
+  - All repository queries/updates filter by authenticated `workspaceId`. Cross-workspace ID guessing returns `404` without leaking ownership.
+- **Security Headers & CORS**:
+  - Response headers: `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, `X-XSS-Protection: 0`, `Permissions-Policy`, `Cross-Origin-Opener-Policy: same-origin`.
+  - CORS controlled via `CORS_ORIGIN` env (same-origin by default).
+- **Rate Limiting**:
+  - Login: per-IP fixed window (default 25 req/min).
+  - Other API writes: per-IP fixed window (default 120 req/min, configurable).
+  - MongoDB persistence stores atomic shared counters with TTL cleanup; JSON development mode keeps per-process counters. Deploy behind a trusted proxy and set the exact trusted hop count.
+- **Operational Metrics**: `GET /api/metrics` is disabled unless a unique `METRICS_TOKEN` of at least 32 characters is configured. Requests require a constant-time checked Bearer token; keep the endpoint on a private monitoring network.
+- **Proxy trust**: Express trusts no proxy by default. Set `TRUST_PROXY_HOPS` to the exact trusted hop count for the deployment so clients cannot forge IP-based limits.
+- **Input Safety & Secrets**:
+  - `express.json({ limit: '256kb' })` payload size cap.
+  - CSV cell formula-injection sanitization (`=`, `+`, `-`, `@`, `\t`, `\r` prefix escaped).
+  - Structured logger redacts `password`, `passwordHash`, `salt`, `token`, `authorization`, `cookie`, `secret`.
+  - Secrets never hardcoded or committed (`.env*` ignored except `.env.example`).

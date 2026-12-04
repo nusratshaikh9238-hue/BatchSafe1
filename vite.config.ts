@@ -9,21 +9,21 @@ export default defineConfig(() => {
     plugins: [
       react(),
       tailwindcss(),
-      // Copies src/assets into dist/ so root-relative URLs like
-      // "/src/assets/images/..." (e.g. generate_image output) still resolve
+      // Copies frontend/assets into dist/ so root-relative URLs like
+      // "/frontend/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.
       {
-        name: 'copy-unbundled-src-assets',
+        name: 'copy-unbundled-frontend-assets',
         apply: 'build',
         closeBundle(error?: Error): void {
           if (error) {
             return;
           }
           const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
-          const distAssets = path.resolve(distDir, 'src/assets');
-          if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
-            fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+          const frontendAssets = path.resolve(__dirname, 'frontend/assets');
+          const distAssets = path.resolve(distDir, 'frontend/assets');
+          if (fs.existsSync(distDir) && fs.existsSync(frontendAssets)) {
+            fs.cpSync(frontendAssets, distAssets, {recursive: true, force: true});
           }
         },
       },
